@@ -3,19 +3,19 @@ package campusbikeshare.model;
 import java.util.ArrayList;
 import java.util.List;
 
-public class InMemoryBikeRepository implements BikeRepository {
-    private final List<Bike> items = new ArrayList<>();
+public class InMemoryItemRepository implements ItemRepository {
+    private final List<Item> items = new ArrayList<>();
     private int nextId = 1;
 
     @Override
-    public List<Bike> findAll() {
+    public List<Item> findAll() {
         // Returns a defensive copy so external callers cannot mutate the internal list (Unit 7)
         return new ArrayList<>(items);
     }
 
     @Override
-    public Bike findById(int id) {
-        for (Bike bike : items) {
+    public Item findById(int id) {
+        for (Item bike : items) {
             if (bike.getId() == id) {
                 return bike;
             }
@@ -24,7 +24,7 @@ public class InMemoryBikeRepository implements BikeRepository {
     }
 
     @Override
-    public Bike save(Bike bike) {
+    public Item save(Item bike) {
         if (bike == null) {
             throw new IllegalArgumentException("Cannot save a null bike.");
         }

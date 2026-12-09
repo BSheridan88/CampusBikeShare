@@ -1,6 +1,6 @@
 package campusbikeshare.model;
 
-public class Bike {
+public class Item {
     private int id;
     private String tag;
     private String model;
@@ -8,10 +8,10 @@ public class Bike {
     private boolean available;
 
  
-    public Bike() {
+    public Item() {
     }
 
-    public Bike(String tag, String model, double hourlyRate, boolean available) {
+    public Item(String tag, String model, double hourlyRate, boolean available) {
         this.tag = tag;
         this.model = model;
         this.hourlyRate = hourlyRate;

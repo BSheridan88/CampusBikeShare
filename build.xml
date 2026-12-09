@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- NetBeans Ant build script. NetBeans generates nbproject/build-impl.xml
+     the first time the project is opened. -->
+<project name="CampusBikeShare_M4" default="default" basedir=".">
+    <description>Builds, tests, and runs the project CampusBikeShare_M4.</description>
+    <import file="nbproject/build-impl.xml"/>
+</project>

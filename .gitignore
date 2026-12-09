@@ -1,0 +1,7 @@
+# Holds the database password - never commit it (brief 2.3). Commit db.properties.example instead.
+db.properties
+
+# NetBeans build output and per-machine settings
+build/
+dist/
+nbproject/private/

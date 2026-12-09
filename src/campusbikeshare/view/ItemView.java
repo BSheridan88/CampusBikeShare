@@ -15,7 +15,7 @@ import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
 import javax.swing.table.DefaultTableModel;
 
-public class BikeView extends JFrame {
+public class ItemView extends JFrame {
     private final JTextField tagField = new JTextField(10);
     private final JTextField modelField = new JTextField(10);
     private final JTextField rateField = new JTextField(10);
@@ -36,7 +36,7 @@ public class BikeView extends JFrame {
     };
     private final JTable table = new JTable(tableModel);
 
-    public BikeView() {
+    public ItemView() {
         super("Campus Bike Share - Manage Bikes");
 
       
