@@ -9,7 +9,7 @@ public class InMemoryItemRepository implements ItemRepository {
 
     @Override
     public List<Item> findAll() {
-        // Returns a defensive copy so external callers cannot mutate the internal list (Unit 7)
+  
         return new ArrayList<>(items);
     }
 
@@ -30,19 +30,19 @@ public class InMemoryItemRepository implements ItemRepository {
         }
 
         if (bike.getId() == 0) {
-            // Insert new record
+          
             bike.setId(nextId++);
             items.add(bike);
             return bike;
         } else {
-            // Update existing record in-place to preserve list order
+            
             for (int i = 0; i < items.size(); i++) {
                 if (items.get(i).getId() == bike.getId()) {
                     items.set(i, bike);
                     return bike;
                 }
             }
-            // If a non-zero ID wasn't found in the list, add it
+          
             items.add(bike);
             return bike;
         }
