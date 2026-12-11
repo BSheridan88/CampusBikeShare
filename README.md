@@ -18,7 +18,6 @@ It's a desktop app for keeping track of the bikes in a campus bike share. You ca
 
 We used MVC (model, view, controller):
 
-```
 src/campusbikeshare/
 ├── Main.java                            starts everything
 ├── model/
@@ -31,7 +30,6 @@ src/campusbikeshare/
 │   └── ItemTableModel.java              what shows up in the table
 └── controller/
     └── ItemController.java              handles the button clicks
-```
 
 Basically the view just shows stuff, the controller decides what happens when you click something, and the model holds the data. The controller only talks to the `ItemRepository` interface, so it doesn't care whether the bikes are in a list or in Oracle.
 
@@ -39,20 +37,19 @@ Basically the view just shows stuff, the controller decides what happens when yo
 
 - Java 17+
 - NetBeans
-- Oracle (XE 21c or 23ai Free)
+- A Purdue Oracle account (we use Purdue's `oracle.tech.purdue.edu` server)
+- Campus Wi-Fi or the Purdue VPN, since the database server is only reachable from Purdue's network
 - `ojdbc11.jar` in the `lib` folder (the Oracle driver)
 
 ## Setting it up
 
 1. Clone it and open the folder in NetBeans (File → Open Project).
-2. Copy `db.properties.example`, rename the copy to `db.properties`, and put in your own Oracle info:
-   ```properties
-   url=jdbc:oracle:thin:@//localhost:1521/XEPDB1
-   user=your_user
+2. Copy `db.properties.example`, rename the copy to `db.properties`, and put in your own Oracle username and password:
+   url=jdbc:oracle:thin:@oracle.tech.purdue.edu:1521:TECH
+   user=your_username
    password=your_password
-   ```
-   If you have 23ai Free, change the end to `/FREEPDB1`. Don't commit `db.properties`, it has your password in it (it's already in `.gitignore`).
-3. Make sure Oracle is actually running.
+   Don't commit `db.properties`, it has your password in it (it's already in `.gitignore`).
+3. Be on campus Wi-Fi or connected to the Purdue VPN.
 
 ## Running it
 
@@ -60,27 +57,25 @@ In NetBeans just hit **F6**.
 
 To run the jar: do Clean and Build (Shift+F11), copy the whole `dist` folder somewhere, put `db.properties` in it next to the jar, open a terminal in that folder and run:
 
-```bash
 java -jar CampusBikeShare_M4.jar
-```
 
 Make sure the `lib` folder stays next to the jar or it can't find the Oracle driver.
 
-First time you run it, it makes the `BIKE` table and adds the 10 sample bikes.
+First time you run it, it makes the `BikeShare` table and adds the 10 sample bikes.
 
 No Oracle? In `Main.java` comment out the `PersistentItemRepository` line and uncomment the `InMemoryItemRepository` one. It'll work, but nothing saves after you close it.
 
 ## The database
 
-Just one table, `BIKE`:
+Just one table, `BikeShare`:
 
 | Column | Type | What it is |
 | --- | --- | --- |
-| `ID` | `NUMBER` (auto) | Oracle picks it |
-| `TAG` | `VARCHAR2(20)` | like BK-101 |
-| `MODEL` | `VARCHAR2(100)` | the bike model |
-| `HOURLY_RATE` | `NUMBER(5,2)` | price per hour |
-| `AVAILABLE` | `NUMBER(1)` | 1 = available, 0 = in use |
+| `ID` | `NUMBER` | picked by the app (next number up) |
+| `Tag` | `VARCHAR2(20)` | like BK-101 |
+| `Model` | `VARCHAR2(100)` | the bike model |
+| `HourlyRate` | `NUMBER(5,2)` | price per hour |
+| `Available` | `NUMBER(1)` | 1 = available, 0 = in use |
 
 ## Known issues
 
