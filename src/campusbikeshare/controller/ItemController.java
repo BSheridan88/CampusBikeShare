@@ -25,7 +25,7 @@ public class ItemController {
             refreshTable();
             view.showMessage("Ready. " + repository.findAll().size() + " bikes loaded.");
         } catch (IllegalStateException e) {
-            // Brief 2.6: say plainly what failed; do not pretend the data loaded.
+          
             reportFailure(e);
             view.showErrorDialog(e.getMessage()
                     + "\nThe window will open, but nothing can be saved until"
